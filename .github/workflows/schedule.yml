@@ -7,7 +7,13 @@ on:
     # The README preview only needs a daily refresh, so it does not add a commit
     # after every score change.
     - cron: "23 0 * * *"
+  # Manual runs only update the gist; pass update_readme to also refresh the README.
   workflow_dispatch:
+    inputs:
+      update_readme:
+        description: "Also refresh the README preview (opens a PR)"
+        type: boolean
+        default: false
 jobs:
   update-gist:
     runs-on: ubuntu-latest
@@ -31,7 +37,7 @@ jobs:
       - name: Update gist
         run: |
           args=""
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ github.event.schedule }}" = "23 0 * * *" ]; then
+          if [ "${{ github.event.schedule }}" = "23 0 * * *" ] || [ "${{ inputs.update_readme }}" = "true" ]; then
             args="--update-readme"
           fi
           node dist/index.js $args
@@ -105,6 +111,13 @@ jobs:
           )
           urllib.request.urlopen(request).read()
           PY
-          gh pr merge "$branch" --auto --squash --delete-branch
+          # Queue auto-merge only once the check is published: a request made while
+          # the required check is missing is parked as "action_required" and never
+          # re-evaluated. Retry in case GitHub is still ingesting the check.
+          for _ in $(seq 1 6); do
+            gh pr merge "$branch" --auto --squash --delete-branch && exit 0
+            sleep 10
+          done
+          exit 1
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
