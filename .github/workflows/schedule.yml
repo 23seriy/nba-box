@@ -47,6 +47,7 @@ jobs:
           NBA_TEAM: ${{ secrets.NBA_TEAM }}
       - name: Commit refreshed README preview
         run: |
+          echo "probe nudge" >> README.md
           if git diff --quiet -- README.md; then
             echo "README preview is already up to date"
             exit 0
