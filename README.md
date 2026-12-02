@@ -20,21 +20,21 @@
 ### 👑 Los Angeles Lakers (LAL)
 Western Conference · Pacific Division
 
-📊 **2026-2027 Record: 15W - 4L (78.9%)**<br>
-`███████████████████▋░░░░░`<br>
-🏅 1st in Pacific Division · #2 seed<br>
-🏠 8-2 · ✈️ 7-2 · 🔥 L1 · 📈 Last 10: 8-2
+📊 **2026-2027 Record: 16W - 5L (76.2%)**<br>
+`███████████████████░░░░░░`<br>
+🏅 1st in Pacific Division · #3 seed<br>
+🏠 8-2 · ✈️ 8-3 · 🔥 L1 · 📈 Last 10: 7-3
 
 **📅 Recent Games**
 ```
+❌ L 105-110 @ HOU (Nov 30)
+✅ W 103-95  @ MEM (Nov 29)
 ❌ L  96-99  @ SA  (Nov 27)
 ✅ W 109-94  vs UTAH (Nov 23)
 ✅ W 106-104 vs SAC (Nov 20)
-❌ L  97-109 vs UTAH (Nov 18)
-✅ W 118-114 vs CHA (Nov 17)
 ```
 
-🏟️ **Next:** @ MEM — Nov 29, 4:00 PM ET
+🏟️ **Next:** @ NO — Dec 2, 8:00 PM ET
 
 <!-- preview:end -->
 
@@ -177,3 +177,4 @@ Bug reports and pull requests are welcome — see [CONTRIBUTING.md](./CONTRIBUTI
 ## 📄 License
 
 [MIT](./LICENSE) © Sergei Olshanetski
+probe nudge
