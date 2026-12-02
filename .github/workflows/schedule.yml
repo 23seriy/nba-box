@@ -111,13 +111,13 @@ jobs:
           )
           urllib.request.urlopen(request).read()
           PY
-          # Queue auto-merge only once the check is published: a request made while
-          # the required check is missing is parked as "action_required" and never
-          # re-evaluated. Retry in case GitHub is still ingesting the check.
-          for _ in $(seq 1 6); do
-            gh pr merge "$branch" --auto --squash --delete-branch && exit 0
-            sleep 10
-          done
-          exit 1
+          echo "README preview PR: $branch (lint: $conclusion)"
+          echo "Merge it with: gh pr merge $branch --squash --delete-branch"
+          # The job token cannot merge here: with a green "lint" posted, run
+          # 46788274511's `gh pr merge --auto` still failed and the PR stayed BLOCKED.
+          # Leave the green PR and hand the one-line merge to a human.
+          if ! gh pr merge "$branch" --auto --squash --delete-branch; then
+            gh pr comment "$branch" --body "lint passed; merge with 'gh pr merge $branch --squash --delete-branch'."
+          fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
