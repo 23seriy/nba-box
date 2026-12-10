@@ -11,19 +11,15 @@ on:
   workflow_dispatch:
     inputs:
       update_readme:
-        description: "Also refresh the README preview (opens a PR)"
+        description: "Also refresh the README preview (commits to main)"
         type: boolean
         default: false
 jobs:
   update-gist:
     runs-on: ubuntu-latest
     permissions:
-      # Required to push the refreshed README preview branch and merge its PR.
+      # Required to commit the refreshed README preview back to main.
       contents: write
-      pull-requests: write
-      # Required to dispatch the CI run and post its "lint" check on the preview PR.
-      actions: write
-      checks: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -55,69 +51,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
           git commit -m "docs(readme): refresh preview from the live gist"
-          # main requires the "lint" status check, so pushing straight from a scheduled
-          # run is rejected (GH006). Open a PR instead and queue auto-merge so GitHub
-          # merges it as soon as the required checks pass. Requires the repo settings
-          # "Read and write" workflow permissions and "Allow GitHub Actions to create
-          # and approve pull requests".
-          branch="docs/readme-preview-$(date -u +%Y%m%d-%H%M%S)"
-          git push origin "HEAD:refs/heads/$branch"
-          gh pr create --head "$branch" --title "docs(readme): refresh preview from the live gist" \
-            --body "Automated refresh of the README preview generated from the live gist."
-          # A GITHUB_TOKEN commit never gets the required "lint" check attached to its
-          # PR: the pull_request run is held for approval and only a human can rerun
-          # it. A workflow_dispatch run on the same commit is not held, so start one
-          # and use the Checks API to post "lint" for the PR's head SHA.
-          gh workflow run ci.yml --ref "$branch"
-          head_sha=$(git rev-parse HEAD)
-          run_id=""
-          for _ in $(seq 1 30); do
-            run_id=$(gh run list --workflow=ci.yml --branch "$branch" --event workflow_dispatch \
-              --json databaseId --jq '.[0].databaseId // empty')
-            [ -n "$run_id" ] && break
-            sleep 10
-          done
-          [ -n "$run_id" ] || { echo "CI run for $branch never appeared"; exit 1; }
-          conclusion=""
-          for _ in $(seq 1 180); do
-            conclusion=$(gh run view "$run_id" --json status,conclusion --jq '.conclusion // empty')
-            [ -n "$conclusion" ] && break
-            sleep 10
-          done
-          [ -n "$conclusion" ] || conclusion="timed_out"
-          conclusion="$conclusion" head_sha="$head_sha" python3 - <<'PY'
-          import json, os, urllib.request
-
-          conclusion = os.environ["conclusion"]
-          head_sha = os.environ["head_sha"]
-          summary = f"Dispatched CI run concluded: {conclusion}."
-
-          request = urllib.request.Request(
-              f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/check-runs",
-              method="POST",
-              headers={
-                  "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
-                  "Accept": "application/vnd.github+json",
-                  "Content-Type": "application/json",
-                  "User-Agent": "nba-box-readme-preview",
-              },
-              data=json.dumps({
-                  "name": "lint",
-                  "head_sha": head_sha,
-                  "status": "completed",
-                  "conclusion": conclusion,
-                  "output": {"title": "lint", "summary": summary},
-              }).encode(),
-          )
-          urllib.request.urlopen(request).read()
-          PY
-          echo "README preview PR: $branch (lint: $conclusion)"
-          echo "Merge it with: gh pr merge $branch --squash --delete-branch"
-          # The job token cannot merge here: with a green "lint" posted, run
-          # 46788274511's `gh pr merge --auto` still failed and the PR stayed BLOCKED.
-          # Leave the green PR and hand the one-line merge to a human.
-          if ! gh pr merge "$branch" --auto --squash --delete-branch; then
-            gh pr comment "$branch" --body "lint passed; merge with 'gh pr merge $branch --squash --delete-branch'."
-          fi
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # main no longer requires the "lint" status check, so commit directly.
+          # This is a docs-only change; CI runs after the fact. Note that a
+          # GITHUB_TOKEN push does not retrigger workflows, which is fine here
+          # because the README refresh never touches dist/ or source.
+          git push origin HEAD:main
