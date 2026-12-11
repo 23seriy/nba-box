@@ -780,7 +780,7 @@ test("writeReadme updates only the preview block and reports whether it changed"
   assert.ok(written.endsWith("\ntrailer\n"));
   assert.ok(!written.includes("old"));
 
-  // Nothing to do the second time, which keeps the daily job from committing noise.
+  // Nothing to do the second time, which keeps the hourly job from committing noise.
   const unchanged = await writeReadme("new body", readme);
   assert.equal(unchanged, false);
   assert.equal(await fs.readFile(readme, "utf8"), written);

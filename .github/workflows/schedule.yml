@@ -1,19 +1,11 @@
 name: Update NBA Gist
 on:
   schedule:
-    # Hourly, so results and live scores reach the gist within the hour. GitHub
-    # delays scheduled runs most at the top of the hour, hence the non-zero minute.
+    # Hourly, so results and live scores reach the gist — and the README preview —
+    # within the hour. GitHub delays scheduled runs most at the top of the hour,
+    # hence the non-zero minute.
     - cron: "17 * * * *"
-    # The README preview only needs a daily refresh, so it does not add a commit
-    # after every score change.
-    - cron: "23 0 * * *"
-  # Manual runs only update the gist; pass update_readme to also refresh the README.
   workflow_dispatch:
-    inputs:
-      update_readme:
-        description: "Also refresh the README preview (commits to main)"
-        type: boolean
-        default: false
 jobs:
   update-gist:
     runs-on: ubuntu-latest
@@ -31,12 +23,9 @@ jobs:
           # Latest Node 26 release, so setup-node does not need a pinned patch version.
           check-latest: true
       - name: Update gist
-        run: |
-          args=""
-          if [ "${{ github.event.schedule }}" = "23 0 * * *" ] || [ "${{ inputs.update_readme }}" = "true" ]; then
-            args="--update-readme"
-          fi
-          node dist/index.js $args
+        # Refresh the README preview on every run so it never lags the gist; the
+        # commit step below only pushes when the rendered preview actually changed.
+        run: node dist/index.js --update-readme
         env:
           GIST_ID: ${{ secrets.GIST_ID }}
           GH_TOKEN: ${{ secrets.GH_TOKEN }}

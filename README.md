@@ -40,7 +40,7 @@ Western Conference · Pacific Division
 
 A game in progress appears as a 🔴 Live line with the score and game clock, above the next game.
 
-The block above is generated from the live example gist and refreshed once a day.
+The block above is generated from the live example gist and refreshed hourly.
 
 ### Features
 
