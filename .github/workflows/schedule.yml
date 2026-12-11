@@ -1,11 +1,17 @@
 name: Update NBA Gist
 on:
   schedule:
-    # Hourly, so results and live scores reach the gist — and the README preview —
-    # within the hour. GitHub delays scheduled runs most at the top of the hour,
-    # hence the non-zero minute.
-    - cron: "17 * * * *"
+    # GitHub delays scheduled runs under load and silently drops some, which
+    # left 14-hour gaps between updates. Three offsets per hour give every hour
+    # three chances to be delivered; the extra runs are cheap because the gist is
+    # only rewritten when its content changed and the README commit step pushes
+    # only when the rendered preview differs.
+    - cron: "7,27,47 * * * *"
   workflow_dispatch:
+# A newer run must not race an in-flight one for the same gist and README.
+concurrency:
+  group: update-gist
+  cancel-in-progress: false
 jobs:
   update-gist:
     runs-on: ubuntu-latest
