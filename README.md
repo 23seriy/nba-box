@@ -34,7 +34,7 @@ Western Conference · Pacific Division
 ❌ L 105-110 @ HOU (Nov 30)
 ```
 
-🏟️ **Next:** @ MIN — Dec 16, 9:30 PM ET
+🏟️ **Next:** @ MIN — Dec 18, 8:00 PM ET
 
 <!-- preview:end -->
 
