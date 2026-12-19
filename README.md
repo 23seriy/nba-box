@@ -34,7 +34,7 @@ Western Conference · Pacific Division
 ✅ W 129-123 @ NO  (Dec 2)
 ```
 
-🏟️ **Next:** @ MIN — Dec 18, 8:00 PM ET
+🏟️ **Next:** @ DEN — Dec 19, 9:00 PM ET
 
 <!-- preview:end -->
 
