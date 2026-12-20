@@ -34,7 +34,7 @@ Western Conference · Pacific Division
 ✅ W 117-113 @ OKC (Dec 6)
 ```
 
-🏟️ **Next:** @ DEN — Dec 19, 9:00 PM ET
+🏟️ **Next:** vs IND — Dec 21, 10:00 PM ET
 
 <!-- preview:end -->
 
