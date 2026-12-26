@@ -34,7 +34,7 @@ Western Conference · Pacific Division
 ✅ W 121-118 @ MIN (Dec 16)
 ```
 
-🏟️ **Next:** vs PHI — Dec 25, 5:00 PM ET
+🏟️ **Next:** vs MEM — Dec 27, 9:00 PM ET
 
 <!-- preview:end -->
 
