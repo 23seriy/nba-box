@@ -34,7 +34,7 @@ Western Conference · Pacific Division
 ✅ W 109-108 vs IND (Dec 21)
 ```
 
-🏟️ **Next:** @ NO — Dec 31, 8:00 PM ET
+🏟️ **Next:** @ CHI — Jan 2, 8:00 PM ET
 
 <!-- preview:end -->
 
